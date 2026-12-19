@@ -1,86 +1,106 @@
 <h1 align="center">👋 Hola, soy Aley Cabrera</h1>
-<h3 align="center">Desarrollador Full Stack Junior · Ciberseguridad · Entusiasta IT/OT</h3>
+<h3 align="center">Desarrollador Full Stack · Gestión de Proyectos e Infraestructura</h3>
 
 <p align="center">
-  <a href="https://aleycabrera.github.io/AleyCabreraD/">🌐 Portafolio</a> •
+  <a href="https://aleycabrera.com">🌐 Portafolio</a> •
   <a href="https://www.linkedin.com/in/aleycabrera/">LinkedIn</a> •
   <a href="mailto:aley.cabrera@gmail.com">Correo</a>
 </p>
 
 ---
 
-## 🚀 Sobre Mí
+## 🚀 Sobre mí
 
-Soy un **Desarrollador Backend Junior** enfocado en construir sistemas seguros y escalables.  
-Mis intereses técnicos se cruzan en:
+Tecnólogo en Obras Civiles y tecnólogo en Análisis y Desarrollo de Software.
+Durante más de diez años coordiné proyectos, contratistas, presupuestos y
+licitaciones en infraestructura. Hoy desarrollo aplicaciones web full stack,
+APIs, integraciones IoT y soluciones de IA aplicada.
 
-- Desarrollo Backend
-- Ciberseguridad
-- Linux y Redes
-- Cloud y Automatización
-- Integración IT/OT
+Me interesa el punto donde se encuentran lo físico y lo digital: mantenimiento,
+operaciones y gestión de propiedades. Curso Ingeniería de Software (7.º de 8
+semestres) y completo el ciclo técnico en Mantenimiento Electrónico Industrial,
+con graduación prevista en abril de 2027.
 
-Disfruto creando **laboratorios prácticos y proyectos técnicos reales** que combinan software, infraestructura y seguridad.
-
-📌 Actualmente estoy abierto a:
+📌 Abierto a:
 - Proyectos freelance
-- Oportunidades como desarrollador junior
+- Oportunidades como desarrollador full stack
 - Colaboración en proyectos técnicos
 
 ---
 
 ## 🌐 Portafolio
 
-👉 **Sitio web en vivo:**  
-https://aleycabrera.github.io/AleyCabreraD/
+👉 **Sitio en vivo:** https://aleycabrera.com  
+👉 **Código:** https://github.com/AleyCabrera/AleyCabreraD
 
-Mi portafolio muestra:
-- Laboratorios técnicos (redes, ciberseguridad, IoT)
-- Certificaciones y aprendizaje continuo
-- Stack de tecnologías y herramientas
-- Artículos y experimentos técnicos
+Construido con **React 19 + TypeScript strict + Tailwind CSS v4 + Vite 8**,
+tests de integración con Vitest y React Testing Library, y despliegue
+automático en GitHub Pages vía GitHub Actions.
+
+El portafolio muestra:
+- Servicios: web y backend, IA aplicada, IoT
+- Proyectos de cliente real, personales y académicos
+- Trayectoria profesional y formación
+- Capacidades técnicas y de gestión
+- Proceso de trabajo con criterio de obra
 
 ---
 
 ## 🧠 Tech Stack
 
-### 💻 Programación y Scripting
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white)
-
-### ⚙️ Backend y DevOps
-![Linux](https://img.shields.io/badge/Linux-000000?style=for-the-badge&logo=linux)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
-
-### 🗄️ Bases de Datos
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-
-### 🔐 Ciberseguridad y Redes
-![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark)
-![Cisco](https://img.shields.io/badge/Cisco-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
-![VMware](https://img.shields.io/badge/VMware-607078?style=for-the-badge&logo=vmware&logoColor=white)
-
-### 🧩 Frontend
+### 💻 Desarrollo
+![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+
+### 🗄️ Bases de datos
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+
+### 🤖 IA aplicada
+![RAG](https://img.shields.io/badge/RAG-1C3C3C?style=for-the-badge)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/Agentes-4B5563?style=for-the-badge)
+![IA generativa](https://img.shields.io/badge/IA_generativa-7C3AED?style=for-the-badge)
+
+### 🔌 IoT y electrónica
+![ESP32](https://img.shields.io/badge/ESP32-000000?style=for-the-badge&logo=espressif&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Sensores](https://img.shields.io/badge/Sensores-374151?style=for-the-badge)
+
+### 🔐 Seguridad y redes
+![OWASP Top 10](https://img.shields.io/badge/OWASP_Top_10-000000?style=for-the-badge&logo=owasp&logoColor=white)
+![JWT · RBAC](https://img.shields.io/badge/JWT_·_RBAC-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![TCP/IP](https://img.shields.io/badge/TCP%2FIP-1F2937?style=for-the-badge)
+![CCNA 1](https://img.shields.io/badge/CCNA_1-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
+![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
+
+### 🏗️ Gestión y herramientas
+![AutoCAD](https://img.shields.io/badge/AutoCAD-E51050?style=for-the-badge&logo=autodesk&logoColor=white)
+![Revit](https://img.shields.io/badge/Revit-186BFF?style=for-the-badge&logo=autodesk&logoColor=white)
+![Excel avanzado](https://img.shields.io/badge/Excel_avanzado-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-000000?style=for-the-badge&logo=linux&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 ---
 
-## 🧪 Trabajo Destacado
+## 🧪 Trabajo destacado
 
-🔹 Laboratorio de segmentación de red con IDS  
-🔹 Simulación de ataque a protocolos industriales (Modbus + Scapy)  
-🔹 Experimentos de infraestructura IT/OT  
-🔹 Automatización y entornos Linux  
-🔹 IoT seguro con autenticación doble factor  
-🔹 App full stack con control de acceso y cifrado
+🔹 **Portal de clientes y pasarela de pagos** — flujo guiado de contratación en cinco pasos (WordPress, PHP)  
+🔹 **NexusTrack IoT** — monitoreo con ESP32 y sensores, almacenamiento en Firebase y dashboard web  
+🔹 **Agente RAG con IA generativa** — consulta de documentación interna en PDF con stack open source  
+🔹 **Quorum360** — SaaS inmobiliario full stack con JWT, RBAC y API REST (React, Node.js, MongoDB)  
+🔹 Laboratorios de redes, ciberseguridad e IT/OT  
+🔹 Automatización y entornos Linux
 
-Más proyectos disponibles en mis repositorios y en mi portafolio.
+Más proyectos en mis repositorios y en el portafolio.
 
 ---
 
@@ -98,9 +118,10 @@ Más proyectos disponibles en mis repositorios y en mi portafolio.
 
 ## 📬 Contacto
 
-📧 aley.cabrera@gmail.com  
+📧 contacto@aleycabrera.com  
 💼 www.linkedin.com/in/aleycabrera  
-🌎 Portafolio: aleycabrera.github.io/AleyCabreraD/
+🌎 Portafolio: aleycabrera.com  
+💻 GitHub: github.com/AleyCabrera
 
 ---
 
