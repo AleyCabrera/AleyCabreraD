@@ -8,10 +8,10 @@ const STATS = [
   { value: "7 / 8", label: "semestres de Ingeniería de Software" },
 ];
 
-// Ajusta estas rutas a tus archivos reales
-const HERO_VIDEO_WEBM = "/src/assets/video/hero-bg.webm";
-const HERO_VIDEO_MP4 = "/src/assets/video/SoftwareEngieneer.mp4";
-const HERO_POSTER = "/src/assets/image/hero-poster.jpg";
+// ✅ Rutas absolutas desde public/ (sin /src/)
+const HERO_VIDEO_WEBM = "/assets/video/hero-bg.webm";
+const HERO_VIDEO_MP4 = "/assets/video/SoftwareEngieneer.mp4";
+const HERO_POSTER = "/assets/image/hero-poster.jpg";
 
 export function Hero() {
   const { pos, onMouseMove, onMouseLeave } = useMousePosition();
@@ -45,7 +45,6 @@ export function Hero() {
           preload="auto"
           poster={HERO_POSTER}
           disablePictureInPicture
-          // Refuerza muted para autoplay en iOS/Safari
           ref={(el) => {
             if (el) el.muted = true;
           }}
@@ -54,7 +53,6 @@ export function Hero() {
           <source src={HERO_VIDEO_MP4} type="video/mp4" />
         </video>
       ) : (
-        // Movimiento reducido: fondo estático en vez de video
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none bg-center bg-cover bg-no-repeat opacity-[0.6]"
@@ -62,23 +60,20 @@ export function Hero() {
         />
       )}
 
-      {/* 2) SCRIM: oscurece detrás del título, funde bordes con #070B14 */}
+      {/* 2) SCRIM */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background: [
-            // Foco oscuro detrás del título para legibilidad
             "radial-gradient(ellipse 55% 42% at 50% 28%, rgba(7,11,20,0.72) 0%, rgba(7,11,20,0.25) 60%, rgba(7,11,20,0) 85%)",
-            // Viñeta que funde los bordes con el fondo de la página
             "radial-gradient(ellipse 95% 85% at 50% 50%, rgba(7,11,20,0) 45%, rgba(7,11,20,0.85) 100%)",
-            // Degradado vertical: más oscuro arriba (header) y abajo (transición)
             "linear-gradient(180deg, rgba(7,11,20,0.92) 0%, rgba(7,11,20,0.45) 20%, rgba(7,11,20,0.45) 75%, rgba(7,11,20,0.98) 100%)",
           ].join(", "),
         }}
       />
 
-      {/* 3) GRID EXISTENTE */}
+      {/* 3) GRID */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
