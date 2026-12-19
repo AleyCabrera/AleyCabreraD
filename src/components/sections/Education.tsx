@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { certifications, education } from "@/data/education";
+import { certifications } from "@/data/education";
+import { education } from "@/data/education";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 
