@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #070b14;
+  --color-surface: #0d1424;
+  --color-band: #0a1020;
+  --color-hairline: #17223a;
+  --color-accent: #8fb3f0;
+  --color-ink: #e8ecf4;
+  --color-mute: #9aa6bc;
+
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  a:not([class*="text-"]) {
+    transition: color 0.2s;
+  }
+
+  a:not([class*="text-"]):hover {
+    color: #b9d0f7;
+  }
+}
