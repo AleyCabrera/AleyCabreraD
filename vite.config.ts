@@ -15,5 +15,5 @@ export default defineConfig({
     alias: { "@": path.resolve(import.meta.dirname, "./src") },
   },
   // Rutas relativas: funciona en subpath de GitHub Pages y en dominio raíz
-  base: process.env.BASE_PATH || "./",
+  base: process.env.BASE_PATH || "/",
 });
