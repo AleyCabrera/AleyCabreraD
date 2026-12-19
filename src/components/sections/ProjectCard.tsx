@@ -37,9 +37,12 @@ export function ProjectCard({ project }: { project: Project }) {
         }
       : { opacity: 0 };
 
-  // Bloqueo de scroll + Escape + foco al abrir el lightbox
+    // Bloqueo de scroll + Escape + foco al abrir el lightbox
   useEffect(() => {
     if (!isOpen) return;
+
+    // 1. Capturamos el valor actual del ref en una variable local al momento de abrir
+    const currentTrigger = triggerRef.current;
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
@@ -55,7 +58,9 @@ export function ProjectCard({ project }: { project: Project }) {
       cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
-      triggerRef.current?.focus?.();
+      
+      // 2. Usamos la variable local en la limpieza, NO triggerRef.current
+      currentTrigger?.focus?.();
     };
   }, [isOpen]);
 
