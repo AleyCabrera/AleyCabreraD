@@ -1,6 +1,14 @@
 // src/data/projects.ts
 import type { Project } from "@/types/portfolio";
 
+// ✅ Importamos cada imagen como módulo.
+// ⚠️ El nombre debe coincidir EXACTAMENTE (mayúsculas) con el archivo en disco.
+import pradaImg from "@/assets/projects/prada.jpeg";
+import nexusImg from "@/assets/projects/NexusTrack.jpeg";
+import ragImg from "@/assets/projects/rag.jpeg";
+import fiberfastImg from "@/assets/projects/fiberfast.jpeg";
+import quorumImg from "@/assets/projects/quorum.jpeg";
+
 export const projects: Project[] = [
   {
     id: "prada",
@@ -11,7 +19,7 @@ export const projects: Project[] = [
     tags: ["WordPress", "PHP"],
     href: "https://pradaoutsourcing.com/digitalizacion/#planes",
     cta: "Ver caso de estudio",
-    image: "/src/assets/projects/prada.jpeg",
+    image: pradaImg,        // ✅ variable importada
     imageAlt: "Vista previa del portal de clientes y pasarela de pagos",
   },
   {
@@ -23,7 +31,7 @@ export const projects: Project[] = [
     tags: ["ESP32", "Firebase", "JavaScript"],
     href: "https://github.com/AleyCabrera/NexusTrack_IoT/",
     cta: "Ver repositorio",
-    image: "/src/assets/projects/NexusTrack.jpeg",
+    image: nexusImg,        // ✅
     imageAlt: "Vista previa del proyecto NexusTrack IoT",
   },
   {
@@ -35,7 +43,7 @@ export const projects: Project[] = [
     tags: ["Python", "LangChain", "Streamlit"],
     href: "https://github.com/AleyCabrera/santos-pegasus-agent/",
     cta: "Ver repositorio",
-    image: "/src/assets/projects/rag.jpeg",
+    image: ragImg,          // ✅
     imageAlt: "Vista previa del proyecto Agente RAG con IA generativa",
   },
   {
@@ -47,7 +55,7 @@ export const projects: Project[] = [
     tags: ["PHP", "html", "css", "JavaScript"],
     href: "https://fiberfast.com.co/",
     cta: "Ver caso de estudio",
-    image: "/src/assets/projects/fiberfast.jpeg",
+    image: fiberfastImg,    // ✅
     imageAlt: "Vista previa del proyecto FiberFast",
   },
   {
@@ -59,7 +67,7 @@ export const projects: Project[] = [
     tags: ["React", "Node.js", "MongoDB"],
     href: "https://github.com/AleyCabrera/Quorum360/",
     cta: "Ver repositorio",
-    image: "/src/assets/projects/quorum.jpeg",
+    image: quorumImg,       // ✅
     imageAlt: "Vista previa del proyecto Quorum360",
   },
 ];
