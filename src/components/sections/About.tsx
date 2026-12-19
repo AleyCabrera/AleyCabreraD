@@ -23,7 +23,7 @@ export function About() {
         aria-label="Fotografía profesional"
       >
         <img
-          src="/src/assets/image/AleyPhoto.jpeg"
+          src="/assets/image/AleyPhoto.jpeg"  // ✅ Ruta absoluta desde public/
           alt="Fotografía profesional de Aley Cabrera D."
           loading="lazy"
           decoding="async"
