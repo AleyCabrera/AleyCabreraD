@@ -17,8 +17,7 @@ export function Contact() {
         Construyamos algo sólido.
       </h2>
       <p className="m-0 mb-7 sm:mb-8 max-w-[560px] text-[15px] sm:text-base leading-[1.65] text-mute">
-        Para vacantes, proyectos o colaboración. Cuéntame qué necesitas y te respondo con un
-        alcance claro.
+        ¿Tienes un proyecto, una oportunidad laboral o una propuesta de colaboración? Cuéntame qué necesitas y conversemos sobre cómo puedo ayudarte.
       </p>
 
       <div className="flex flex-col sm:flex-row gap-3 mb-10 sm:mb-[72px]">

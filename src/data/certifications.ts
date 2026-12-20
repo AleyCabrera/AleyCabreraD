@@ -61,7 +61,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-check-double",
     date: "2024",
     tags: ["Calidad", "Software"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertModCalSoft.pdf",
+    link: "/documents/certifications/cert_mcs.pdf",
     credentialId: "SENA-2024-001",
   },
   {
@@ -71,7 +71,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-chart-line",
     date: "2024",
     tags: ["Scrum", "Ágil"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertApMetScrum.pdf",
+    link: "/documents/certifications/cert_amspds.pdf",
     credentialId: "SENA-2024-002",
   },
   {
@@ -102,7 +102,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-code",
     date: "2023",
     tags: ["Programación", "Metodologías"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertMetProSiste.pdf",
+    link: "/documents/certifications/cert_mpsi.pdf",
     credentialId: "SENA-2023-001",
   },
   {
@@ -330,7 +330,7 @@ export const certifications: Certification[] = [
     icon: "fa-solid fa-helmet-safety",
     date: "2011",
     tags: ["Obras", "Civiles"],
-    link: "/public/documents/diplomas/diploma_oc.pdf",
+    link: "/documents/diplomas/diploma_oc.pdf",
     credentialId: "SENA-2011-001",
   },
 ];
