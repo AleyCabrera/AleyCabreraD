@@ -77,6 +77,11 @@ export function CredentialViewer() {
           <div className="rounded-lg border border-hairline bg-surface overflow-hidden shadow-2xl p-3 sm:p-5">
             <PdfViewer url={cert.link} title={cert.name} />
           </div>
+          <div className="mt-3 flex items-center justify-center gap-4 font-mono text-xs text-mute">
+            <span>¿No ves el documento?</span>
+            <a href={cert.link} target="_blank" rel="noopener noreferrer" className="text-[#b9d0f7] hover:text-ink underline">Abrir en pestaña nueva</a>
+            <a href={cert.link} download className="text-[#b9d0f7] hover:text-ink underline">Descargar PDF</a>
+          </div>
         </div>
       </main>
     </div>
