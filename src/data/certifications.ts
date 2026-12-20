@@ -20,6 +20,16 @@ export const certifications: Certification[] = [
     date: "2026",
     tags: ["Análisis", "Desarrollo", "Software"],
     link: "/documents/diplomas/diploma_adso.pdf",
+    credentialId: "SENA-2026-002",
+  },
+  {
+    name: "Electronica: Magnitudes, Leyes y Aplicaciones",
+    institution: "SENA",
+    category: "sena",
+    icon: "fas fa-microchip",
+    date: "2026",
+    tags: ["Electronica", "Leyes", "Aplicaciones"],
+    link: "/documents/certifications/cert_emla.pdf",
     credentialId: "SENA-2026-001",
   },
   // SENA - 2025
@@ -30,7 +40,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-tools",
     date: "2025",
     tags: ["Soporte Técnico", "Mantenimiento"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertProceMante.pdf",
+    link: "/documents/certifications/cert_pstmec.pdf",
     credentialId: "SENA-2025-001",
   },
   {
@@ -40,7 +50,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-network-wired",
     date: "2025",
     tags: ["Redes", "Seguridad"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertRedSeg.pdf",
+    link: "/documents/certifications/cert_rs.pdf",
     credentialId: "SENA-2025-002",
   },
   {
@@ -50,7 +60,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-microchip",
     date: "2025",
     tags: ["Electrónica", "Electrotecnia"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertElectronica.pdf",
+    link: "/documents/certifications/cert_eem.pdf",
     credentialId: "SENA-2025-003",
   },
   // SENA - 2024
@@ -81,7 +91,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-code",
     date: "2024",
     tags: ["C++", "POO", "Módulos"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertEstrLengProC%2B%2BII.pdf",
+    link: "/documents/certifications/cert_c++_ii.pdf",
     credentialId: "SENA-2024-003",
   },
   {
@@ -91,7 +101,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-code",
     date: "2024",
     tags: ["C++", "POO", "Clases"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertEstrLengProC%2B%2BIII.pdf",
+    link: "/documents/certifications/cert_c++_iii.pdf",
     credentialId: "SENA-2024-004",
   },
   // SENA - 2023
@@ -112,7 +122,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-code",
     date: "2023",
     tags: ["C++", "Programación"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertConLengProC%2B%2B.pdf",
+    link: "/documents/certifications/cert_clpc++.pdf",
     credentialId: "SENA-2023-002",
   },
   {
@@ -122,7 +132,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-code",
     date: "2023",
     tags: ["C++", "Estructuras"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertEstrLengProC%2B%2BI.pdf",
+    link: "/documents/certifications/cert_c++_i.pdf",
     credentialId: "SENA-2023-003",
   },
   // Fundación Universitaria Internacional de la Rioja
