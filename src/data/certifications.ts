@@ -249,6 +249,17 @@ export const certifications: Certification[] = [
     link: "/documents/certifications/cert_esp_ciber.pdf",
     credentialId: "UNIANDES-2024-001",
   },
+  // CISCO - 2026
+  {
+    name: "CCNA 1: Introducción a las redes",
+    institution: "CISCO",
+    category: "cisco",
+    icon: "fas fa-network-wired",
+    date: "2026",
+    tags: ["Redes", "CISCO"],
+    link: "/documents/certifications/cert_ccna_1.pdf",
+    credentialId: "CISCO-2026-001",
+  },
   // CISCO - 2025
   {
     name: "Conceptos basicos de redes",
@@ -257,7 +268,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-network-wired",
     date: "2025",
     tags: ["Redes", "CISCO"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/ConBasRedCISCOUniLibre.pdf",
+    link: "/documents/certifications/cert_rb.pdf",
     credentialId: "CISCO-2025-001",
   },
   {
@@ -267,7 +278,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-diagram-project",
     date: "2025",
     tags: ["Direccionamiento", "Troubleshooting"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/DirRedSolucionProblBasicosCISCOUNAD.pdf",
+    link: "/documents/certifications/cert_drspb.pdf",
     credentialId: "CISCO-2025-002",
   },
   {
@@ -277,7 +288,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-router",
     date: "2025",
     tags: ["Dispositivos", "Configuración"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/DispRedConfigIniCISCOUNAD.pdf",
+    link: "/documents/certifications/cert_drc.pdf",
     credentialId: "CISCO-2025-003",
   },
   {
@@ -287,7 +298,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-chart-line",
     date: "2025",
     tags: ["Analista", "Ciberseguridad"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/JuniorCybersecurityAnalystUpdate.pdf",
+    link: "/documents/certifications/cert_ccj.pdf",
     credentialId: "CISCO-2025-005",
   },
   {
@@ -297,7 +308,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-headset",
     date: "2025",
     tags: ["Soporte", "Seguridad"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/SopSeguredCISCOUNAD.pdf",
+    link: "/documents/certifications/cert_sop.pdf",
     credentialId: "CISCO-2025-006",
   },
   // Ministerio TIC - 2025
@@ -308,7 +319,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-building",
     date: "2025",
     tags: ["Ciberseguridad", "Gobierno"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/CertCiberseguridadTalenTech.pdf",
+    link: "/documents/certifications/cert_tc.pdf",
     credentialId: "MINTIC-2025-001",
   },
   // UNAD - 2025
@@ -319,7 +330,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-network-wired",
     date: "2025",
     tags: ["Redes", "Diseño"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/CertDisRedes.pdf",
+    link: "/documents/certifications/cert_ruc.pdf",
     credentialId: "UNAD-2025-001",
   },
   {
@@ -329,7 +340,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-shield-alt",
     date: "2025",
     tags: ["Ciberseguridad", "Habilidades"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/CertHabCiberseguridad.pdf",
+    link: "/documents/certifications/cert_cuc.pdf",
     credentialId: "UNAD-2025-002",
   },
   // SENA - 2026
