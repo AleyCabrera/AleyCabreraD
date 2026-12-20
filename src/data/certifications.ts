@@ -154,7 +154,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-laptop-code",
     date: "2024",
     tags: ["Programación", "Fundamentos"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertFundProgra.pdf",
+    link: "/documents/certifications/cert_fp.pdf",
     credentialId: "PLATZI-2024-001",
   },
   {
@@ -164,7 +164,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-globe",
     date: "2024",
     tags: ["Web", "Programación"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertFundPrograWeb.pdf",
+    link: "/documents/certifications/cert_fpdw.pdf",
     credentialId: "PLATZI-2024-002",
   },
   {
@@ -174,7 +174,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-shield-alt",
     date: "2024",
     tags: ["Ciberseguridad", "Personal"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertCiberPers.pdf",
+    link: "/documents/certifications/cert_cp.pdf",
     credentialId: "PLATZI-2024-003",
   },
   {
@@ -184,7 +184,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-chalkboard-user",
     date: "2024",
     tags: ["Ciberseguridad", "Gerencia"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertCiberGert.pdf",
+    link: "/documents/certifications/cert_cgd.pdf",
     credentialId: "PLATZI-2024-004",
   },
   {
@@ -194,7 +194,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-briefcase",
     date: "2024",
     tags: ["Ciberseguridad", "Empresarial"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertCiberTra.pdf",
+    link: "/documents/certifications/cert_ct.pdf",
     credentialId: "PLATZI-2024-005",
   },
   {
@@ -204,7 +204,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-chart-bar",
     date: "2024",
     tags: ["BI", "Datos"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertBusinessIntelligenceyDataManagement.pdf",
+    link: "/documents/certifications/cert_bidm.pdf",
     credentialId: "PLATZI-2024-006",
   },
   // Google (Coursera) - 2024
