@@ -19,7 +19,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-code",
     date: "2026",
     tags: ["Análisis", "Desarrollo", "Software"],
-    link: "/public/documents/diplomas/Diploma_Analisis_Desarrollo_Software.pdf",
+    link: "/documents/diplomas/Diploma_Analisis_Desarrollo_Software.pdf",
     credentialId: "SENA-2026-001",
   },
   // SENA - 2025
