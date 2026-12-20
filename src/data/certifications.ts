@@ -19,7 +19,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-code",
     date: "2026",
     tags: ["Análisis", "Desarrollo", "Software"],
-    link: "/documents/diplomas/Diploma_Analisis_Desarrollo_Software.pdf",
+    link: "/documents/diplomas/diploma_adso.pdf",
     credentialId: "SENA-2026-001",
   },
   // SENA - 2025
@@ -330,7 +330,7 @@ export const certifications: Certification[] = [
     icon: "fa-solid fa-helmet-safety",
     date: "2011",
     tags: ["Obras", "Civiles"],
-    link: "/public/documents/diplomas/Diploma_Obras_Civiles.pdf",
+    link: "/public/documents/diplomas/diploma_oc.pdf",
     credentialId: "SENA-2011-001",
   },
 ];
