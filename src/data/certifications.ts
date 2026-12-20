@@ -2,7 +2,7 @@
 export interface Certification {
   name: string;
   institution: string;
-  category: "cisco" | "google" | "sena" | "platzi" | "coursera" | "otros";
+  category: "profesional" | "cisco" | "google" | "sena" | "platzi" | "coursera" | "otros";
   icon: string;
   date: string;
   tags: string[];
@@ -11,6 +11,17 @@ export interface Certification {
 }
 
 export const certifications: Certification[] = [
+  // SENA - 2026
+  {
+    name: "Tecnologo en Analisis y Desarrollo de Software",
+    institution: "SENA",
+    category: "profesional",
+    icon: "fas fa-code",
+    date: "2026",
+    tags: ["Análisis", "Desarrollo", "Software"],
+    link: "/public/documents/diplomas/Diploma_Analisis_Desarrollo_Software.pdf",
+    credentialId: "SENA-2026-001",
+  },
   // SENA - 2025
   {
     name: "Procesos de soporte tecnico para el mantenimiento de equipos de computo",
@@ -310,5 +321,16 @@ export const certifications: Certification[] = [
     tags: ["Ciberseguridad", "Habilidades"],
     link: "https://github.com/AleyCabrera/AleyCabreraD/blob/develop/assets/doc/certificaciones/CertHabCiberseguridad.pdf",
     credentialId: "UNAD-2025-002",
+  },
+  // SENA - 2026
+  {
+    name: "Tecnologo en Obras Civiles",
+    institution: "SENA",
+    category: "profesional",
+    icon: "fa-solid fa-helmet-safety",
+    date: "2011",
+    tags: ["Obras", "Civiles"],
+    link: "/public/documents/diplomas/Diploma_Obras_Civiles.pdf",
+    credentialId: "SENA-2011-001",
   },
 ];

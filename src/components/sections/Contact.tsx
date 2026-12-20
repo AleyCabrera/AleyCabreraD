@@ -31,7 +31,18 @@ export function Contact() {
           Escribirme por WhatsApp
         </a>
         <a
-          href="#"
+          href="/public/documents/CV/cv_acabrera.pdf"
+          download
+          title="Descargar CV"
+          onClick={() => {
+            // Google Analytics event
+            (window as Window & {
+              gtag?: (command: string, ...args: unknown[]) => void;
+            }).gtag?.('event', 'download', {
+              event_category: 'CV',
+              event_label: 'cv-aley-cabrera-es.pdf',
+            });
+          }}
           className="inline-flex items-center justify-center w-full sm:w-auto min-h-11 sm:min-h-12 px-5 sm:px-7 rounded-md border border-[#1E2A44] bg-[#0B1120] text-mute font-medium text-sm sm:text-[15px]"
         >
           Descargar CV
@@ -40,9 +51,12 @@ export function Contact() {
 
       <div className="border-t border-hairline pt-8 sm:pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
         <div>
-          <div className="font-semibold mb-2.5">Aley Cabrera</div>
+          <div className="font-semibold mb-2.5">Aley Cabrera D</div>
           <p className="m-0 text-sm leading-[1.6] text-mute">
-            Desarrollador full stack. Barranquilla, Colombia.
+            Desarrollador Full Stack.
+          </p>
+          <p className="m-0 text-sm leading-[1.6] text-mute">
+            Barranquilla, Colombia.
           </p>
         </div>
 
@@ -113,7 +127,7 @@ export function Contact() {
         </div>
       </div>
 
-      <div className="mt-10 sm:mt-12 text-[13px] text-mute">© 2026 Aley Cabrera</div>
+      <div className="mt-10 sm:mt-12 text-[13px] text-mute">© 2026 Aley Cabrera D</div>
     </>
   );
 }
