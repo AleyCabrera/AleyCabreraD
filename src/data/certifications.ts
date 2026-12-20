@@ -143,7 +143,7 @@ export const certifications: Certification[] = [
     icon: "fab fa-python",
     date: "2023",
     tags: ["Python", "Programación"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertPython.pdf",
+    link: "/documents/certifications/cert_python.pdf",
     credentialId: "UNIR-2023-001",
   },
   // Platzi - 2024
@@ -215,7 +215,7 @@ export const certifications: Certification[] = [
     icon: "fab fa-google",
     date: "2024",
     tags: ["IT Support", "Google"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertSoporteTecnologiasInformacionGoogleProfesional.pdf",
+    link: "/documents/certifications/cert_sti.pdf",
     credentialId: "GOOGLE-2024-001",
   },
   {
@@ -225,7 +225,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-shield-haltered",
     date: "2024",
     tags: ["Ciberseguridad", "Google"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertGoogleCybersecurity.pdf",
+    link: "/documents/certifications/cert_gc.pdf",
     credentialId: "GOOGLE-2024-002",
   },
   // Coursera - 2024
@@ -236,7 +236,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-user-secret",
     date: "2024",
     tags: ["Ethical Hacking", "Seguridad"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertEthicalHackingEssentials.pdf",
+    link: "/documents/certifications/cert_eh.pdf",
     credentialId: "EC-2024-001",
   },
   {
@@ -246,7 +246,7 @@ export const certifications: Certification[] = [
     icon: "fas fa-university",
     date: "2024",
     tags: ["Ciberseguridad", "Universidad"],
-    link: "https://github.com/AleyCabrera/AleyCabreraD/blob/main/assets/doc/certificaciones/CertEspecializacionCiberseguridad.pdf",
+    link: "/documents/certifications/cert_esp_ciber.pdf",
     credentialId: "UNIANDES-2024-001",
   },
   // CISCO - 2025
