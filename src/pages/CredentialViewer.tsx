@@ -1,5 +1,7 @@
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { certifications } from "@/data/certifications";
+import { PdfViewer } from "@/components/pdf/PdfViewer";
+
 
 export function CredentialViewer() {
   const { id } = useParams<{ id: string }>();
@@ -7,16 +9,12 @@ export function CredentialViewer() {
 
   const cert = certifications.find((c) => c.credentialId === id);
 
-  // Si no existe la credencial, redirige a certificaciones
   if (!cert) {
     return (
       <div className="min-h-screen bg-[#070B14] text-ink flex items-center justify-center">
         <div className="text-center">
           <p className="text-mute font-mono text-sm mb-4">Credencial no encontrada</p>
-          <Link
-            to="/certificaciones"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-[#b9d0f7] hover:text-ink transition-colors"
-          >
+          <Link to="/certificaciones" className="font-mono text-xs text-[#b9d0f7] hover:text-ink">
             ← Volver a certificaciones
           </Link>
         </div>
@@ -61,33 +59,23 @@ export function CredentialViewer() {
         </div>
       </header>
 
-      {/* Visor del PDF */}
-      <main className="flex-1 flex flex-col">
+      {/* Visor */}
+      <main className="flex-1">
         <div className="max-w-5xl mx-auto w-full px-5 sm:px-8 py-6">
-          {/* Info de la credencial */}
           <div className="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-mute">
             <span className="inline-flex items-center gap-1.5">
-              <i className="fas fa-id-card text-[#b9d0f7]" />
-              {cert.credentialId}
+              <i className="fas fa-id-card text-[#b9d0f7]" /> {cert.credentialId}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <i className="far fa-calendar-alt text-[#b9d0f7]" />
-              {cert.date}
+              <i className="far fa-calendar-alt text-[#b9d0f7]" /> {cert.date}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <i className="fas fa-award text-[#b9d0f7]" />
-              {cert.category}
+              <i className="fas fa-award text-[#b9d0f7]" /> {cert.category}
             </span>
           </div>
 
-          {/* PDF embebido */}
-          <div className="rounded-lg border border-hairline bg-surface overflow-hidden shadow-2xl">
-            <iframe
-              src={cert.link}
-              title={`Credencial: ${cert.name}`}
-              className="w-full h-[calc(100vh-220px)] min-h-[600px]"
-              style={{ border: 0 }}
-            />
+          <div className="rounded-lg border border-hairline bg-surface overflow-hidden shadow-2xl p-3 sm:p-5">
+            <PdfViewer url={cert.link} title={cert.name} />
           </div>
         </div>
       </main>
