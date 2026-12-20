@@ -48,6 +48,8 @@ export default defineConfig({
           "**/*.mp4",
           "**/*.webm",
           "**/*.{jpeg,jpg}",
+          "**/documents/**",
+          "**/*.pdf",
         ],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
@@ -95,6 +97,19 @@ export default defineConfig({
               expiration: {
                 maxEntries: 3,
                 maxAgeSeconds: 60 * 60 * 24 * 7,
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // ✅ Cachea PDFs en runtime (solo cuando el usuario los descarga)
+            urlPattern: /\.pdf$/i,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "documents-cache",
+              expiration: {
+                maxEntries: 20,
+                maxAgeSeconds: 60 * 60 * 24 * 30, // 30 días
               },
               cacheableResponse: { statuses: [0, 200] },
             },
