@@ -183,19 +183,15 @@ function CertCard({ cert }: { cert: Certification }) {
       </div>
 
       {/* Acción */}
-      <a
-        href={cert.link}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to={`/credencial/${cert.credentialId}`}
         className="mt-auto inline-flex items-center gap-1.5 pt-2 font-mono text-xs text-[#b9d0f7] hover:text-ink transition-colors"
         title="Verificar credencial"
       >
         <i className="fas fa-check-circle" aria-hidden="true" />
         Verificar credencial
-        <span className="ml-auto text-[10px] text-mute">
-          {cert.credentialId}
-        </span>
-      </a>
+        <span className="ml-auto text-[10px] text-mute">{cert.credentialId}</span>
+      </Link>
     </article>
   );
 }

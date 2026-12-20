@@ -20,6 +20,7 @@ import { Skills } from "@/components/sections/Skills";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { Certifications } from "@/pages/Certifications";
+import { CredentialViewer } from "@/pages/CredentialViewer";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -85,6 +86,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/certificaciones" element={<Certifications />} />
+          <Route path="/credencial/:id" element={<CredentialViewer />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
