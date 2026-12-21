@@ -10,11 +10,14 @@
     "typecheck": "tsc -b",
     "test": "vitest",
     "test:run": "vitest --run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:pdfs": "node scripts/check-pdfs.mjs",
+    "prebuild": "npm run check:pdfs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@tailwindcss/vite": "^4.3.5",
+    "pdfjs-dist": "^4.10.38",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
