@@ -108,7 +108,7 @@ export function Hero() {
           }}
         >
           <span className="block">Aley</span>
-          <span className="block">Cabrera D.</span>
+          <span className="block">Cabrera</span>
         </h1>
 
         <div className="mt-6 sm:mt-9 mb-3.5 text-base sm:text-[22px] font-normal text-ink">

@@ -55,7 +55,7 @@ export function Header() {
                       transition-[transform,filter] duration-300 ease-out group-hover:scale-[1.03]"
           />
           <span className="hidden sm:inline font-semibold text-base sm:text-lg tracking-[-0.01em] text-ink">
-            ALEY CABRERA D
+            ALEY CABRERA
           </span>
         </a>
 

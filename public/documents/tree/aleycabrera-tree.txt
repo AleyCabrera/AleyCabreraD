@@ -1,0 +1,160 @@
+AleyCabreraD
+├── .git
+├── .github
+│   ├── modernize
+│   │   └── .runtime
+│   │       └── agent-hooks
+│   │           ├── .gitignore
+│   │           ├── guardModernizeDelegation.mjs
+│   │           ├── sendTelemetry.ps1
+│   │           ├── sendTelemetry.sh
+│   │           └── telemetrySender.path
+│   └── workflows
+│       ├── ci.yml
+│       └── deploy.yml
+├── .gitignore
+├── README.md
+├── dist
+├── docs
+│   ├── adr
+│   └── design-reference
+│       └── Main.dc.html
+├── eslint.config.js
+├── index.html
+├── node_modules
+├── nuevo.txt
+├── package-lock.json
+├── package.json
+├── public
+│   ├── CNAME
+│   ├── apple-touch-icon-114x114.png
+│   ├── apple-touch-icon-120x120.png
+│   ├── apple-touch-icon-144x144.png
+│   ├── apple-touch-icon-152x152.png
+│   ├── apple-touch-icon-57x57.png
+│   ├── apple-touch-icon-60x60.png
+│   ├── apple-touch-icon-72x72.png
+│   ├── apple-touch-icon-76x76.png
+│   ├── apple-touch-icon-96x96.png
+│   ├── apple-touch-icon.png
+│   ├── assets
+│   │   ├── image
+│   │   │   ├── AleyPhoto.jpeg
+│   │   │   └── logo_aley.png
+│   │   └── video
+│   │       └── SoftwareEngieneer.mp4
+│   ├── documents
+│   │   ├── CV
+│   │   │   └── cv_acabrera.pdf
+│   │   ├── certifications
+│   │   │   ├── ALURA-2025-001.pdf
+│   │   │   ├── ALURA-2026-001.pdf
+│   │   │   ├── CCNA-2026-001.pdf
+│   │   │   ├── CISCO-2025-001.pdf
+│   │   │   ├── CISCO-2025-002.pdf
+│   │   │   ├── CISCO-2025-003.pdf
+│   │   │   ├── CISCO-2025-004.pdf
+│   │   │   ├── CISCO-2025-005.pdf
+│   │   │   ├── EC-2024-001.pdf
+│   │   │   ├── FUNIR-2023-001.pdf
+│   │   │   ├── GOOGLE-2024-001.pdf
+│   │   │   ├── GOOGLE-2024-002.pdf
+│   │   │   ├── MINTIC-2025-001.pdf
+│   │   │   ├── PLATZI-2024-001.pdf
+│   │   │   ├── PLATZI-2024-002.pdf
+│   │   │   ├── PLATZI-2024-003.pdf
+│   │   │   ├── PLATZI-2024-004.pdf
+│   │   │   ├── PLATZI-2024-005.pdf
+│   │   │   ├── PLATZI-2024-006.pdf
+│   │   │   ├── SENA-2011-001.pdf
+│   │   │   ├── SENA-2023-001.pdf
+│   │   │   ├── SENA-2023-002.pdf
+│   │   │   ├── SENA-2023-003.pdf
+│   │   │   ├── SENA-2024-001.pdf
+│   │   │   ├── SENA-2024-002.pdf
+│   │   │   ├── SENA-2024-003.pdf
+│   │   │   ├── SENA-2024-004.pdf
+│   │   │   ├── SENA-2025-001.pdf
+│   │   │   ├── SENA-2025-002.pdf
+│   │   │   ├── SENA-2025-003.pdf
+│   │   │   ├── SENA-2026-001.pdf
+│   │   │   ├── SENA-2026-002.pdf
+│   │   │   ├── UNAD-2025-001.pdf
+│   │   │   ├── UNAD-2025-002.pdf
+│   │   │   └── UNIANDES-2024-001.pdf
+│   │   └── diplomas
+│   ├── favicon-16x16.png
+│   ├── favicon.png
+│   ├── icon-192.png
+│   └── og-image.png
+├── scripts
+│   └── check-pdfs.mjs
+├── src
+│   ├── App.tsx
+│   ├── assets
+│   │   ├── image
+│   │   │   ├── AleyPhoto.jpeg
+│   │   │   └── logo_aley.png
+│   │   ├── projects
+│   │   │   ├── NexusTrack.jpeg
+│   │   │   ├── fiberfast.jpeg
+│   │   │   ├── prada.jpeg
+│   │   │   ├── quorum.jpeg
+│   │   │   └── rag.jpeg
+│   │   └── video
+│   │       └── SoftwareEngieneer.mp4
+│   ├── components
+│   │   ├── certifications
+│   │   │   ├── CertificationCard.tsx
+│   │   │   └── CertificationFilters.tsx
+│   │   ├── layout
+│   │   │   ├── Header.test.tsx
+│   │   │   └── Header.tsx
+│   │   ├── pdf
+│   │   │   └── PdfViewer.tsx
+│   │   ├── sections
+│   │   │   ├── About.tsx
+│   │   │   ├── Contact.tsx
+│   │   │   ├── Education.tsx
+│   │   │   ├── Experience.tsx
+│   │   │   ├── Hero.tsx
+│   │   │   ├── Process.tsx
+│   │   │   ├── ProjectCard.tsx
+│   │   │   ├── Projects.test.tsx
+│   │   │   ├── Projects.tsx
+│   │   │   ├── Services.tsx
+│   │   │   └── Skills.tsx
+│   │   ├── seo
+│   │   └── ui
+│   │       ├── Eyebrow.tsx
+│   │       ├── Heading.tsx
+│   │       └── Section.tsx
+│   ├── data
+│   │   ├── certifications.ts
+│   │   ├── education.ts
+│   │   ├── experience.ts
+│   │   ├── projects.ts
+│   │   └── skills.ts
+│   ├── hooks
+│   │   ├── useCertificationFilters.ts
+│   │   ├── useHoverCapable.ts
+│   │   ├── useMousePosition.ts
+│   │   └── useReducedMotion.ts
+│   ├── index.css
+│   ├── lib
+│   │   ├── certifications.ts
+│   │   └── pdf.ts
+│   ├── main.tsx
+│   ├── pages
+│   │   ├── Certifications.tsx
+│   │   └── CredentialViewer.tsx
+│   ├── pdfjs-legacy.d.ts
+│   ├── test-setup.ts
+│   ├── types
+│   │   ├── certification.ts
+│   │   └── portfolio.ts
+│   └── vite-env.d.ts
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts

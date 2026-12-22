@@ -50,7 +50,7 @@ export function Contact() {
 
       <div className="border-t border-hairline pt-8 sm:pt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
         <div>
-          <div className="font-semibold mb-2.5">Aley Cabrera D</div>
+          <div className="font-semibold mb-2.5">Aley Cabrera</div>
           <p className="m-0 text-sm leading-[1.6] text-mute">
             Desarrollador Full Stack.
           </p>
