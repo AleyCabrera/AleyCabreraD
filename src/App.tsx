@@ -9,6 +9,7 @@ import {
 } from "react-router-dom";
 
 import { Section } from "@/components/ui/Section";
+import NavidadIntro from "@/components/sections/NavidadIntro";
 import { Header } from "@/components/layout/Header";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -82,6 +83,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <NavidadIntro />
       <div className="min-h-screen bg-canvas text-ink font-sans">
         <Routes>
           <Route path="/" element={<HomePage />} />
