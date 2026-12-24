@@ -50,6 +50,11 @@ jobs:
       - name: Verify CNAME
         run: test -f dist/CNAME
 
+      - name: Verify video
+        run: |
+          ls -l dist/assets/video/
+          test -s dist/assets/video/Feliza_Navidad.mp4
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

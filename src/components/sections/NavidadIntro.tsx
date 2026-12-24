@@ -1,16 +1,20 @@
+// src/components/sections/NavidadIntro.tsx
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+
+const STORAGE_KEY = "ac_navidad_2026_visto";
 
 export default function NavidadIntro({
   desktopSrc = "/assets/video/Feliza_Navidad.mp4",
   mobileSrc = "/assets/video/Feliza_Navidad.mp4",
-  expiresAfter = "2027-01-07", // Se desactiva solo después de Reyes
+  expiresAfter = "2027-01-07T00:00:00-05:00", // Se desactiva después de Reyes (hora de Colombia)
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const closedRef = useRef(false);
   const [visible, setVisible] = useState(() => {
     if (typeof window === "undefined") return false;
     if (new Date() > new Date(expiresAfter)) return false;
-    return !sessionStorage.getItem("ac_navidad_2026_visto");
+    return !sessionStorage.getItem(STORAGE_KEY);
   });
   const [fading, setFading] = useState(false);
 
@@ -18,34 +22,40 @@ export default function NavidadIntro({
     typeof window !== "undefined" &&
     window.matchMedia("(max-width: 768px)").matches;
 
-  const closeIntro = () => {
-    if (fading) return;
-    sessionStorage.setItem("ac_navidad_2026_visto", "1");
+  const closeIntro = (marcarVisto = true) => {
+    if (closedRef.current) return;
+    closedRef.current = true;
+    // Si el video falló no se marca como visto: se reintenta al recargar
+    if (marcarVisto) sessionStorage.setItem(STORAGE_KEY, "1");
     setFading(true);
     setTimeout(() => setVisible(false), 600);
   };
 
   useEffect(() => {
-    if (!visible) return;
-
     const video = videoRef.current;
-    if (video) {
-      video.play().catch(() => {
-        // Si el navegador bloquea el autoplay, libera el portafolio de inmediato
-        closeIntro();
-      });
-    }
+    if (!visible || !video) return;
 
-    // Respaldo de seguridad por si la red tarda demasiado en cargar el video
-    const fallbackTimer = setTimeout(closeIntro, 10000);
-    return () => clearTimeout(fallbackTimer);
+    video.muted = true; // requisito para el autoplay
+    video.play().catch((err) => {
+      console.warn("NavidadIntro: play() falló", err);
+      if (err.name !== "AbortError") closeIntro(false);
+    });
+
+    // Respaldo: solo cierra si el video nunca arrancó
+    const timer = setTimeout(() => {
+      if (video.currentTime === 0) closeIntro(false);
+    }, 10000);
+    return () => clearTimeout(timer);
+    // closeIntro solo usa refs y setters, no necesita ser dependencia
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
   if (!visible) return null;
 
   return createPortal(
     <div
-      aria-hidden="true"
+      role="dialog"
+      aria-label="Saludo de Navidad"
       style={{
         position: "fixed",
         inset: 0,
@@ -66,18 +76,17 @@ export default function NavidadIntro({
         muted
         playsInline
         preload="auto"
-        onEnded={closeIntro}
-        onError={closeIntro}
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
+        onEnded={() => closeIntro()}
+        onError={() => {
+          console.warn("NavidadIntro: error de video", videoRef.current?.error);
+          closeIntro(false);
         }}
+        style={{ width: "100%", height: "100%", objectFit: "cover" }}
       />
 
       <button
         type="button"
-        onClick={closeIntro}
+        onClick={() => closeIntro()}
         style={{
           position: "absolute",
           bottom: "24px",
