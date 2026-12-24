@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 export default function NavidadIntro({
-  desktopSrc = "/public/assets/video/Feliza_Navidad.mp4",
-  mobileSrc = "/public/assets/video/Feliza_Navidad_Mobile.mp4",
+  desktopSrc = "/assets/video/Feliza_Navidad.mp4",
+  mobileSrc = "/assets/video/Feliza_Navidad_Mobile.mp4",
   expiresAfter = "2027-01-07", // Se desactiva solo después de Reyes
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
