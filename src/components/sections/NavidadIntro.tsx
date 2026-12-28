@@ -46,8 +46,6 @@ export default function NavidadIntro({
       if (video.currentTime === 0) closeIntro(false);
     }, 10000);
     return () => clearTimeout(timer);
-    // closeIntro solo usa refs y setters, no necesita ser dependencia
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
   if (!visible) return null;
@@ -55,12 +53,16 @@ export default function NavidadIntro({
   return createPortal(
     <div
       role="dialog"
+      aria-modal="true"
       aria-label="Saludo de Navidad"
       style={{
         position: "fixed",
         inset: 0,
         zIndex: 99999,
-        backgroundColor: "#041247",
+        padding: "24px",
+        boxSizing: "border-box",
+        backgroundColor: "rgba(4, 12, 30, 0.78)",
+        backdropFilter: "blur(8px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -69,41 +71,59 @@ export default function NavidadIntro({
         pointerEvents: fading ? "none" : "auto",
       }}
     >
-      <video
-        ref={videoRef}
-        src={isMobile ? mobileSrc : desktopSrc}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        onEnded={() => closeIntro()}
-        onError={() => {
-          console.warn("NavidadIntro: error de video", videoRef.current?.error);
-          closeIntro(false);
-        }}
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-      />
-
-      <button
-        type="button"
-        onClick={() => closeIntro()}
+      <div
         style={{
-          position: "absolute",
-          bottom: "24px",
-          right: "24px",
-          padding: "8px 16px",
-          fontFamily: "monospace",
-          fontSize: "13px",
-          color: "#ffffff",
-          backgroundColor: "rgba(4, 18, 71, 0.78)",
-          border: "1px solid #38bdf8",
-          borderRadius: "6px",
-          cursor: "pointer",
-          backdropFilter: "blur(4px)",
+          position: "relative",
+          width: "min(900px, 100%)",
+          maxHeight: "100%",
+          overflow: "hidden",
+          border: "1px solid rgba(186, 220, 255, 0.28)",
+          borderRadius: "20px",
+          backgroundColor: "#041247",
+          boxShadow: "0 24px 80px rgba(0, 0, 0, 0.55)",
         }}
       >
-        Saltar intro ✕
-      </button>
+        <video
+          ref={videoRef}
+          src={isMobile ? mobileSrc : desktopSrc}
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          onEnded={() => closeIntro()}
+          onError={() => {
+            console.warn("NavidadIntro: error de video", videoRef.current?.error);
+            closeIntro(false);
+          }}
+          style={{
+            display: "block",
+            width: "100%",
+            maxHeight: "calc(100dvh - 48px)",
+            objectFit: "contain",
+          }}
+        />
+
+        <button
+          type="button"
+          onClick={() => closeIntro()}
+          style={{
+            position: "absolute",
+            top: "14px",
+            right: "14px",
+            padding: "9px 14px",
+            fontFamily: "var(--font-mono, monospace)",
+            fontSize: "12px",
+            color: "#ffffff",
+            backgroundColor: "rgba(4, 18, 71, 0.82)",
+            border: "1px solid rgba(186, 220, 255, 0.6)",
+            borderRadius: "999px",
+            cursor: "pointer",
+            backdropFilter: "blur(8px)",
+          }}
+        >
+          Saltar intro ✕
+        </button>
+      </div>
     </div>,
     document.body
   );

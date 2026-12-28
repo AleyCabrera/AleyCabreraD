@@ -3,6 +3,7 @@ import type { Project } from "@/types/portfolio";
 
 // ✅ Importamos cada imagen como módulo.
 // ⚠️ El nombre debe coincidir EXACTAMENTE (mayúsculas) con el archivo en disco.
+import vidaproImg from "@/assets/projects/proyecto_de_vida.jpeg";
 import pradaImg from "@/assets/projects/prada.jpeg";
 import nexusImg from "@/assets/projects/NexusTrack.jpeg";
 import ragImg from "@/assets/projects/rag.jpeg";
@@ -10,6 +11,18 @@ import fiberfastImg from "@/assets/projects/fiberfast.jpeg";
 import quorumImg from "@/assets/projects/quorum.jpeg";
 
 export const projects: Project[] = [
+  {
+    id: "vida",
+    category: "personal",
+    status: "proyecto personal",
+    title: "Proyecto de vida",
+    description: "Es un planificador de metas y objetivos a largo plazo, con seguimiento y evaluación.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    href: "https://aleycabrera.github.io/proyecto-de-vida-personal/",
+    cta: "Ver caso de estudio",
+    image: vidaproImg,        // ✅ variable importada
+    imageAlt: "Vista previa del planificador de metas y objetivos personales",
+  },
   {
     id: "prada",
     category: "real",
