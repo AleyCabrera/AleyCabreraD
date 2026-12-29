@@ -1,5 +1,6 @@
 import { CREDENTIAL_TYPES, KNOWLEDGE_AREAS, type KnowledgeArea } from "@/types/certification";
 import { SORT_LABELS, type FacetCounts, type Filters, type SortKey } from "@/lib/certifications";
+import { track } from "@/lib/analytics";
 
 interface Props {
   filters: Filters;
@@ -23,6 +24,31 @@ export function CertificationFilters({
   issuers,
   areas,
 }: Props) {
+  // Wrapper que trackea el cambio de filtro (excepto sort)
+  const handleChange = <K extends keyof Filters>(key: K, value: Filters[K]) => {
+    onChange(key, value);
+
+    // No trackear sort: solo reordena, no filtra
+    if (key === "sort") return;
+
+    // Trackear búsqueda, área, institución y tipo
+    if (key === "q" && typeof value === "string") {
+      track("filter_change", { dimension: "search", value: value || "(vacío)" });
+    } else if (key === "area" && typeof value === "string") {
+      track("filter_change", { dimension: "area", value });
+    } else if (key === "issuer" && typeof value === "string") {
+      track("filter_change", { dimension: "issuer", value });
+    } else if (key === "type" && typeof value === "string") {
+      track("filter_change", { dimension: "type", value });
+    }
+  };
+
+  // Wrapper para el reset
+  const handleReset = () => {
+    onReset();
+    track("filter_change", { dimension: "reset", value: "all" });
+  };
+
   return (
     <div role="search" aria-label="Filtrar certificaciones" className="mt-8 space-y-5">
       {/* Búsqueda */}
@@ -34,7 +60,7 @@ export function CertificationFilters({
           id="cert-search"
           type="search"
           value={filters.q}
-          onChange={(e) => onChange("q", e.target.value)}
+          onChange={(e) => handleChange("q", e.target.value)}
           placeholder="Buscar por nombre, institución o tecnología..."
           autoComplete="off"
           className={`w-full rounded-lg border border-hairline bg-[#0B1120] px-4 py-3 font-mono text-sm text-ink placeholder:text-mute ${focusRing}`}
@@ -51,7 +77,7 @@ export function CertificationFilters({
           label="Todas"
           count={counts.area.all ?? 0}
           active={filters.area === "all"}
-          onClick={() => onChange("area", "all")}
+          onClick={() => handleChange("area", "all")}
         />
         {areas.map((area) => {
           const count = counts.area[area] ?? 0;
@@ -63,7 +89,7 @@ export function CertificationFilters({
               count={count}
               active={active}
               disabled={count === 0 && !active}
-              onClick={() => onChange("area", area)}
+              onClick={() => handleChange("area", area)}
             />
           );
         })}
@@ -75,7 +101,7 @@ export function CertificationFilters({
           id="cert-issuer"
           label="Institución"
           value={filters.issuer}
-          onChange={(v) => onChange("issuer", v)}
+          onChange={(v) => handleChange("issuer", v)}
           options={[
             { value: "all", label: `Todas (${counts.issuer.all ?? 0})` },
             ...issuers.map((i) => {
@@ -88,7 +114,7 @@ export function CertificationFilters({
           id="cert-type"
           label="Tipo de credencial"
           value={filters.type}
-          onChange={(v) => onChange("type", v as Filters["type"])}
+          onChange={(v) => handleChange("type", v as Filters["type"])}
           options={[
             { value: "all", label: `Todos (${counts.type.all ?? 0})` },
             ...(Object.keys(CREDENTIAL_TYPES) as (keyof typeof CREDENTIAL_TYPES)[]).map((t) => {
@@ -105,7 +131,7 @@ export function CertificationFilters({
           id="cert-sort"
           label="Ordenar por"
           value={filters.sort}
-          onChange={(v) => onChange("sort", v as SortKey)}
+          onChange={(v) => handleChange("sort", v as SortKey)}
           options={(Object.keys(SORT_LABELS) as SortKey[]).map((s) => ({
             value: s,
             label: SORT_LABELS[s],
@@ -114,7 +140,7 @@ export function CertificationFilters({
         {hasActiveFilters && (
           <button
             type="button"
-            onClick={onReset}
+            onClick={handleReset}
             className={`rounded-lg border border-hairline px-4 py-2 font-mono text-xs uppercase tracking-[0.06em] text-mute transition-colors hover:text-ink ${focusRing}`}
           >
             Limpiar filtros

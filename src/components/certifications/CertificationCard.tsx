@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CREDENTIAL_TYPES, KNOWLEDGE_AREAS, type Certification } from "@/types/certification";
+import { track } from "@/lib/analytics";
 
 export function CertificationCard({ cert }: { cert: Certification }) {
   const isAcademic = cert.type === "academic";
@@ -64,6 +65,12 @@ export function CertificationCard({ cert }: { cert: Certification }) {
       {/* Acción */}
       <Link
         to={`/credencial/${cert.credentialId}`}
+        onClick={() =>
+          track("view_credential", {
+            credential_id: cert.credentialId,
+            issuer: cert.issuer,
+          })
+        }
         className="mt-auto inline-flex items-center gap-1.5 pt-2 font-mono text-xs text-[#b9d0f7] transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b9d0f7]/60"
         aria-label={`Verificar credencial: ${cert.name}`}
       >

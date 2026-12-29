@@ -22,6 +22,7 @@ import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { Certifications } from "@/pages/Certifications";
 import { CredentialViewer } from "@/pages/CredentialViewer";
+import { usePageViewTracking } from "@/lib/analytics";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -45,6 +46,7 @@ function ScrollToTop() {
 }
 
 function HomePage() {
+  usePageViewTracking();
   return (
     <>
       <Header />

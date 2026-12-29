@@ -1,4 +1,5 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { track } from "@/lib/analytics";
 
 const FOOTER_NAV = [
   { href: "#sobre-mi", label: "Sobre mí" },
@@ -30,18 +31,14 @@ export function Contact() {
           Escribirme por WhatsApp
         </a>
         <a
-          href="/public/documents/CV/cv_acabrera.pdf"
+          href="/documents/cv/cv_acabrera.pdf"
           download
           title="Descargar CV"
-          onClick={() => {
-            // Google Analytics event
-            (window as Window & {
-              gtag?: (command: string, ...args: unknown[]) => void;
-            }).gtag?.('event', 'download', {
-              event_category: 'CV',
-              event_label: 'cv-aley-cabrera-es.pdf',
-            });
-          }}
+          onClick={() =>
+            track("download_cv", {
+              file: "cv_acabrera.pdf",
+            })
+          }
           className="inline-flex items-center justify-center w-full sm:w-auto min-h-11 sm:min-h-12 px-5 sm:px-7 rounded-md border border-[#1E2A44] bg-[#0B1120] text-mute font-medium text-sm sm:text-[15px]"
         >
           Descargar CV
