@@ -31,7 +31,7 @@ export function Contact() {
           Escribirme por WhatsApp
         </a>
         <a
-          href="/documents/cv/cv_acabrera.pdf"
+          href="/documents/CV/cv_acabrera.pdf"
           download
           title="Descargar CV"
           onClick={() =>
