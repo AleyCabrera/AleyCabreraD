@@ -1,13 +1,13 @@
 // src/components/sections/NavidadIntro.tsx
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 
 const STORAGE_KEY = "ac_navidad_2026_visto";
 
 export default function NavidadIntro({
-  desktopSrc = "/assets/video/Feliza_Navidad.mp4",
-  mobileSrc = "/assets/video/Feliza_Navidad.mp4",
-  expiresAfter = "2027-01-07T00:00:00-05:00", // Se desactiva después de Reyes (hora de Colombia)
+  desktopSrc = "/assets/video/feliz_ano.mp4",   // ✅ sin ñ
+  mobileSrc = "/assets/video/feliz_ano.mp4",    // ✅ sin ñ
+  expiresAfter = "2027-01-07T00:00:00-05:00",
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const closedRef = useRef(false);
@@ -17,36 +17,46 @@ export default function NavidadIntro({
     return !sessionStorage.getItem(STORAGE_KEY);
   });
   const [fading, setFading] = useState(false);
+  const [started, setStarted] = useState(false); // ✅ controla si ya hubo interacción
 
-  const isMobile =
-    typeof window !== "undefined" &&
-    window.matchMedia("(max-width: 768px)").matches;
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia("(max-width: 768px)").matches;
+  });
 
-  const closeIntro = (marcarVisto = true) => {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 768px)");
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const closeIntro = useCallback((marcarVisto = true) => {
     if (closedRef.current) return;
     closedRef.current = true;
-    // Si el video falló no se marca como visto: se reintenta al recargar
     if (marcarVisto) sessionStorage.setItem(STORAGE_KEY, "1");
     setFading(true);
     setTimeout(() => setVisible(false), 600);
-  };
+  }, []);
 
-  useEffect(() => {
+  // ✅ Al hacer clic en el overlay: iniciar video CON sonido
+  const handleStart = useCallback(() => {
     const video = videoRef.current;
-    if (!visible || !video) return;
+    if (!video) return;
 
-    video.muted = true; // requisito para el autoplay
-    video.play().catch((err) => {
+    setStarted(true);
+    video.muted = false;
+
+    video.play().then(() => {
+      // Reproducción iniciada con sonido
+    }).catch((err) => {
       console.warn("NavidadIntro: play() falló", err);
-      if (err.name !== "AbortError") closeIntro(false);
+      // Fallback: si aún falla, intentar muteado
+      video.muted = true;
+      video.play().catch(() => closeIntro(false));
     });
-
-    // Respaldo: solo cierra si el video nunca arrancó
-    const timer = setTimeout(() => {
-      if (video.currentTime === 0) closeIntro(false);
-    }, 10000);
-    return () => clearTimeout(timer);
-  }, [visible]);
+  }, [closeIntro]);
 
   if (!visible) return null;
 
@@ -86,13 +96,11 @@ export default function NavidadIntro({
         <video
           ref={videoRef}
           src={isMobile ? mobileSrc : desktopSrc}
-          autoPlay
-          muted
           playsInline
           preload="auto"
           onEnded={() => closeIntro()}
-          onError={() => {
-            console.warn("NavidadIntro: error de video", videoRef.current?.error);
+          onError={(e) => {
+            console.warn("NavidadIntro: error de video", (e.target as HTMLVideoElement).error);
             closeIntro(false);
           }}
           style={{
@@ -103,26 +111,103 @@ export default function NavidadIntro({
           }}
         />
 
-        <button
-          type="button"
-          onClick={() => closeIntro()}
-          style={{
-            position: "absolute",
-            top: "14px",
-            right: "14px",
-            padding: "9px 14px",
-            fontFamily: "var(--font-mono, monospace)",
-            fontSize: "12px",
-            color: "#ffffff",
-            backgroundColor: "rgba(4, 18, 71, 0.82)",
-            border: "1px solid rgba(186, 220, 255, 0.6)",
-            borderRadius: "999px",
-            cursor: "pointer",
-            backdropFilter: "blur(8px)",
-          }}
-        >
-          Saltar intro ✕
-        </button>
+        {/* ✅ Overlay "Toca para ver el saludo" */}
+        {!started && (
+          <button
+            type="button"
+            onClick={handleStart}
+            aria-label="Reproducir saludo de Navidad con sonido"
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "16px",
+              background:
+                "radial-gradient(ellipse at center, rgba(4,18,71,0.65) 0%, rgba(4,12,30,0.92) 100%)",
+              border: "none",
+              cursor: "pointer",
+              color: "#ffffff",
+              fontFamily: "var(--font-mono, monospace)",
+              transition: "all 0.25s ease",
+            }}
+          >
+            {/* Ícono de play */}
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "84px",
+                height: "84px",
+                borderRadius: "999px",
+                border: "2px solid rgba(186, 220, 255, 0.8)",
+                backgroundColor: "rgba(186, 220, 255, 0.12)",
+                backdropFilter: "blur(8px)",
+                transition: "all 0.25s ease",
+              }}
+            >
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="#ffffff">
+                <polygon points="8,5 19,12 8,19" />
+              </svg>
+            </span>
+
+            <span
+              style={{
+                fontSize: "16px",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                fontWeight: 500,
+              }}
+            >
+              Toca para ver el saludo 🎄
+            </span>
+
+            <span
+              style={{
+                fontSize: "12px",
+                opacity: 0.7,
+                letterSpacing: "0.04em",
+              }}
+            >
+              Con sonido
+            </span>
+          </button>
+        )}
+
+        {/* Botón de cerrar (solo visible cuando el video ya arrancó) */}
+        {started && (
+          <button
+            type="button"
+            onClick={() => closeIntro()}
+            aria-label="Cerrar saludo de Navidad"
+            style={{
+              position: "absolute",
+              top: "14px",
+              right: "14px",
+              padding: "9px 14px",
+              fontFamily: "var(--font-mono, monospace)",
+              fontSize: "12px",
+              color: "#ffffff",
+              backgroundColor: "rgba(4, 18, 71, 0.82)",
+              border: "1px solid rgba(186, 220, 255, 0.6)",
+              borderRadius: "999px",
+              cursor: "pointer",
+              backdropFilter: "blur(8px)",
+              transition: "all 0.2s ease",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.backgroundColor = "rgba(186, 220, 255, 0.2)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.backgroundColor = "rgba(4, 18, 71, 0.82)";
+            }}
+          >
+            ✕
+          </button>
+        )}
       </div>
     </div>,
     document.body
